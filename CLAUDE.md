@@ -26,7 +26,9 @@ Dashboard, das jede Aktion des Agenten nachvollziehbar macht.
   **Der Kunde sieht niemals den EK.** Preis = Letzter VK; ohne letzten VK
   ⌀ EK + 10 %. Artikel mit letztem VK unter ⌀ EK werden weggelassen.
   **Alle Microsoft-Surface-Produkte werden nie angeboten.** Weitere Ausschlüsse (Marc im Chat:
-  „X aus dem Angebot löschen“) als Muster in `config/ausschluss.txt` (seit 04.11.: Dreame W10).
+  „X aus dem Angebot löschen“) als Muster in `config/ausschluss.txt` (seit 04.11.: Dreame W10,
+  17.11.: Starlink Mini X Kit). Fällt ein Artikel raus, rückt ein anderer nach: das Tagesangebot
+  wird auf 10 aufgefüllt (erst Neuware 7 Tage, dann nächstjüngere Lagerware).
   **Mindestmenge (Marc, 02.11.):** nur Artikel mit **mehr als 10 Stück** anbieten, außer der
   Warenwert (Menge × Angebotspreis) liegt über **5.000 €** (`stock.lohnend`). Gilt für
   Tagesangebot und Mix, nicht für Sonderangebote/Pflichtartikel (die nennt Marc selbst).

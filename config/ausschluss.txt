@@ -2,3 +2,5 @@
 # Eine Zeile = Suchmuster für „Hersteller Artikelname“, Groß-/Kleinschreibung egal (.* = beliebig).
 # 04.11.2026: alle Dreame-W10-Artikel (Ersatzteile/Zubehör)
 dreame.*w10
+# 17.11.2026: Starlink Mini X Kit
+starlink.*mini x

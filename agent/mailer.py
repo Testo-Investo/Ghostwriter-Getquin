@@ -149,8 +149,8 @@ def load_recipients(path: str | Path, sprache: str | None = None, keine_sperre: 
 
 
 def pick_items(recipient: Recipient, items: list[StockItem], neu_eans: set[str] | None = None) -> list[StockItem]:
-    """5–10 Artikel: zuerst Neues (seine Marken vor anderen), aufgefüllt mit übrigen
-    frischen Wareneingängen (seine Marken zuerst).
+    """Bis 10 Artikel: zuerst Neues (seine Marken vor anderen), aufgefüllt auf 10 mit übrigen
+    frischen Wareneingängen der letzten 7 Tage, danach nächstjüngere Lagerware (seine Marken zuerst).
 
     neu_eans: nur diese gelten als „neu“ (Versand bei neuem Wareneingang);
     ohne Angabe gelten alle Wareneingänge der letzten 7 Tage als neu."""
@@ -160,9 +160,12 @@ def pick_items(recipient: Recipient, items: list[StockItem], neu_eans: set[str] 
     neu = [i for i in fresh if neu_eans is None or i.ean in neu_eans]
     mine = lambda i: i.hersteller.lower() in recipient.marken or i.hersteller.lower().replace("!", "") in recipient.marken
     ordered = [i for i in neu if mine(i)] + [i for i in neu if not mine(i)]
-    if len(ordered) < MIN_ARTIKEL:
+    if len(ordered) < MAX_ARTIKEL:  # Marc (17.11.): fällt ein Artikel raus, kommt ein anderer rein
         rest = [i for i in fresh if i not in ordered]
         ordered += [i for i in rest if mine(i)] + [i for i in rest if not mine(i)]
+    if len(ordered) < MAX_ARTIKEL:  # reicht die Neuware nicht: nächstjüngere Lagerware, seine Marken zuerst
+        rest = [i for i in pool if i not in ordered]
+        ordered += ([i for i in rest if mine(i)] + [i for i in rest if not mine(i)])[:MAX_ARTIKEL - len(ordered)]
     return ordered[:MAX_ARTIKEL]
 
 
