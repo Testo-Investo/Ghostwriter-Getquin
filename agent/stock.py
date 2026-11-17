@@ -12,6 +12,7 @@ oben stehen die neuesten Wareneingänge („Letzter WE“) – die zuerst anbiet
 """
 
 import csv
+import json
 import io
 import math
 import re
@@ -53,6 +54,7 @@ class StockItem:
     lager: dict[str, int]      # Bestand je Standort (nur > 0)
     letzter_we: str
     position: int              # Zeile im Sheet, 1 = neuester Wareneingang
+    preis_fest: float | None = None  # Marcs Preis aus config/preise.json (statt letztem VK)
 
     @property
     def wareneingang(self) -> date | None:
@@ -64,6 +66,8 @@ class StockItem:
     @property
     def angebotspreis(self) -> float | None:
         """None = nicht anbieten."""
+        if self.preis_fest is not None:  # Marc hat den Preis im Chat festgelegt – nie unter EK
+            return self.preis_fest if not self.ek_avg or self.preis_fest >= self.ek_avg else None
         if not self.ek_avg:
             return None
         if self.vk_last:
@@ -112,6 +116,22 @@ def parse_stock_csv(text: str) -> list[StockItem]:
             },
             letzter_we=row.get("Letzter WE", "").strip(),
         ))
+    return _feste_preise(items)
+
+
+PREISE = Path("config/preise.json")  # Marc im Chat: „X auf 34 € ändern“ → {"ean","preis","bis"}
+
+
+def _feste_preise(items: list[StockItem]) -> list[StockItem]:
+    """Preise, die Marc im Chat festgelegt hat, gelten bis einschließlich „bis“ (JJJJ-MM-TT)."""
+    if not PREISE.exists():
+        return items
+    heute = date.today().isoformat()
+    preise = {e["ean"].lstrip("0"): float(e["preis"]) for e in json.loads(PREISE.read_text()).get("preise", [])
+              if e.get("bis", "9999-12-31") >= heute}
+    for i in items:
+        if (p := preise.get(i.ean.lstrip("0"))) is not None:
+            i.preis_fest = p
     return items
 
 

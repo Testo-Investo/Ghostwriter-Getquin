@@ -98,6 +98,9 @@ Dashboard, das jede Aktion des Agenten nachvollziehbar macht.
   wird im Antrag gespeichert. 02.11.2026: Zebra ZD411d, 200 Stück, 233 €. 11.11.: Echo Show 8 weiß 125 €,
   Echo Dot Blue 35 €, Lenovo Dock 7500 Gen 2 159 €, Dock 5500 139 €. **Befehle von Hand laden
   den Warenbestand vorher frisch** (11.11.: neue Ware fehlte, weil der Stand vom Stundenlauf war).
+  **Preise ändern (Marc: „X auf 34 € ändern“):** `config/preise.json` `{"ean","preis","bis"}`, gilt bis
+  einschließlich `bis` (Standard: nur heute) überall statt letztem VK, nie unter EK
+  (`stock._feste_preise`). 17.11.: Echo Dot Blue 34 €, Dreame X60 Pro Ultra Complete 805 €.
   **Freigabe vor jedem Versand (Marcs Wunsch):** `mail-neu` schickt zuerst eine
   Freigabe-Mail an Marc ([GW-…] im Betreff, je Liste eine Beispiel-Mail im Anhang);
   erst wenn Marc mit „FREIGABE“ antwortet (per IMAP imap.ionos.de gelesen), geht
