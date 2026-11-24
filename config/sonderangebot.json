@@ -1,19 +1,7 @@
 {
-  "id": "2026-11-04-pny-rtx-pro-6000",
-  "anlass": "Sonderangebot: PNY RTX PRO 6000 Blackwell Server Edition (Vorverkauf, ab nächster Woche)",
-  "texte": {
-    "de": {
-      "betreff": "Vorverkauf: PNY RTX PRO 6000 Blackwell Server Edition – nur 6 Stück",
-      "intro": "nächste Woche kommt bei uns eine kleine Menge der PNY RTX PRO 6000 Blackwell Server Edition rein. Wer sich jetzt meldet, kann sich eins der 6 Stück reservieren:",
-      "zusatz": "Lieferbar ab nächster Woche. Reserviert wird in der Reihenfolge der Rückmeldungen."
-    },
-    "en": {
-      "betreff": "Pre-sale: PNY RTX PRO 6000 Blackwell Server Edition – only 6 units",
-      "intro": "next week we are receiving a small quantity of the PNY RTX PRO 6000 Blackwell Server Edition. Reply now to reserve one of the 6 units:",
-      "zusatz": "Available from next week. Units are reserved in the order of replies."
-    }
-  },
+  "id": "2026-11-24-jbl-charge-6-rot",
+  "anlass": "Sonderangebot: JBL Charge 6 Rot",
   "artikel": [
-    {"artikel": "PNY RTX PRO 6000 Blackwell Server Edition (TCSRTXPRO6000SE-PB)", "ean": "3536403403638", "menge": 6, "preis": 18500.00, "hersteller": "PNY", "bild": "config/bilder/pny-rtx-pro-6000.jpg"}
+    {"artikel": "JBL Charge 6 Rot", "artikel_en": "JBL Charge 6 Red", "ean": "1200130019562", "menge": 800, "preis": 88.00, "hersteller": "JBL"}
   ]
 }
