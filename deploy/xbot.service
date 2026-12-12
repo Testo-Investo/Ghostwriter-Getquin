@@ -1,0 +1,8 @@
+[Unit]
+Description=Testo Investor: fälligen X-Post schreiben und veröffentlichen
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/ghostwriter
+ExecStart=/opt/ghostwriter/deploy/run_xbot.sh

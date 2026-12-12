@@ -235,3 +235,11 @@ Dashboard, das jede Aktion des Agenten nachvollziehbar macht.
 - Freigaben hängen nur am Stand von `agent/` und `config/` (`freigabe.code_version`).
   (Preiswache für hsnstore.de am 12.11. auf Marcs Wunsch wieder gelöscht: Cloudflare sperrt den Server.)
 - `data/` – lokale Exporte, nie committen (enthält Kundendaten)
+- `xbot/` – **Testo Investor (X, Krypto, Pseudonym), 12.12.2026:** Marc will 40 Posts/Tag
+  vollautomatisch, getrennt vom Vertrieb (eigener Timer `deploy/xbot.timer` alle 5 Min. 7–23 Uhr,
+  Schlüssel in `xbot.env`, Einrichtung `deploy/install_xbot.sh`, Anleitung `xbot/README.md`).
+  **800 automatische Kommentare/Tag unter fremden Posts abgelehnt** (X verbietet automatische
+  Antworten, Sperr-/Monetarisierungsrisiko; auch kein „menschlich wirkender“ Browser-Bot) –
+  stattdessen Morgenmail mit Kommentar-Entwürfen + Link „Antwort in X öffnen“, Marc schickt selbst ab.
+  Konto muss bei X als automatisiert gekennzeichnet sein. Keine Anlageberatung/Kaufaufrufe in Posts.
+  Startet im Probebetrieb (`XBOT_LIVE=0`). Stil aus Marcs X-Archiv (`xbot.cli stil`) – Archiv steht noch aus.
